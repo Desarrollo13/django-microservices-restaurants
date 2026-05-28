@@ -1,0 +1,30 @@
+services:
+
+  orders_db:
+    image: postgres:16
+
+    environment:
+      POSTGRES_DB: orders_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+
+    volumes:
+      - postgres_orders_data:/var/lib/postgresql/data
+
+  orders_service:
+    build: .
+
+    command: python manage.py runserver 0.0.0.0:8001
+
+    volumes:
+      - .:/app
+
+    ports:
+      - "8001:8001"
+
+    depends_on:
+      - orders_db
+
+
+volumes:
+  postgres_orders_data:
